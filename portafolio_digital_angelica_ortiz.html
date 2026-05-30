@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Angelica Ortiz Cantillo | Asistente Administrativo - Portafolio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind Configuration and Custom Colors -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f4f8',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            500: '#3b82f6',
+                            600: '#1d4ed8', /* Azul Rey Sólido */
+                            700: '#1e40af',
+                            900: '#1e3a8a',
+                        },
+                        emeraldCustom: {
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                        },
+                        lilacCustom: {
+                            100: '#f5f3ff',
+                            500: '#8b5cf6',
+                            600: '#7c3aed',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* Print Media Stylesheet - Formats the layout elegantly for standard Letter/A4 PDF download */
+        @media print {
+            @page {
+                size: letter;
+                margin: 1.5cm;
+            }
+            body {
+                background-color: white !important;
+                color: #1a202c !important;
+                font-size: 11pt !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-only {
+                display: block !important;
+            }
+            .print-card {
+                border: 1px solid #e2e8f0 !important;
+                box-shadow: none !important;
+                background-color: white !important;
+                page-break-inside: avoid;
+            }
+            .print-container {
+                width: 100% !important;
+                max-width: 100% !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            .print-grid {
+                display: grid !important;
+                grid-template-columns: 1fr !important;
+                gap: 1.5rem !important;
+            }
+            a {
+                text-decoration: none !important;
+                color: #1a202c !important;
+            }
+            .progress-bar-fill {
+                background-color: #4b5563 !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased transition-colors duration-300 dark:bg-slate-900 dark:text-slate-100">
+
+    <!-- Navigation Bar -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200 transition-colors duration-300 dark:bg-slate-900/90 dark:border-slate-800 no-print">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Brand / Initials -->
+                <div class="flex items-center gap-2">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-600 to-emeraldCustom-500 flex items-center justify-center text-white font-extrabold text-lg tracking-wider shadow-md">
+                        AO
+                    </div>
+                    <span class="font-bold text-slate-800 dark:text-white hidden sm:inline-block">Angelica Ortiz</span>
+                </div>
+
+                <!-- Desktop Navigation Menu -->
+                <nav class="hidden md:flex space-x-1">
+                    <a href="#perfil" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-brand-600 hover:bg-slate-50 transition dark:text-slate-300 dark:hover:text-white dark:hover:bg-slate-800">Perfil</a>
+                    <a href="#experiencia" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-brand-600 hover:bg-slate-50 transition dark:text-slate-300 dark:hover:text-white dark:hover:bg-slate-800">Experiencia</a>
+                    <a href="#competencias" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-brand-600 hover:bg-slate-50 transition dark:text-slate-300 dark:hover:text-white dark:hover:bg-slate-800">Habilidades</a>
+                    <a href="#educacion" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-brand-600 hover:bg-slate-50 transition dark:text-slate-300 dark:hover:text-white dark:hover:bg-slate-800">Educación</a>
+                    <a href="#contacto" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-brand-600 hover:bg-slate-50 transition dark:text-slate-300 dark:hover:text-white dark:hover:bg-slate-800">Contacto</a>
+                </nav>
+
+                <!-- Header Actions -->
+                <div class="flex items-center gap-2">
+                    <!-- PDF Download Button -->
+                    <button onclick="window.print()" class="flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-brand-600 to-brand-700 hover:from-brand-700 hover:to-brand-800 rounded-xl shadow-lg active:scale-95 transition-all">
+                        <i class="fas fa-file-pdf"></i>
+                        <span>Descargar PDF</span>
+                    </button>
+
+                    <!-- Theme Switcher -->
+                    <button id="themeToggle" class="p-2.5 rounded-xl text-slate-500 hover:bg-slate-100 hover:text-slate-800 transition dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white" aria-label="Cambiar tema">
+                        <i class="fas fa-moon dark:hidden"></i>
+                        <i class="fas fa-sun hidden dark:block"></i>
+                    </button>
+
+                    <!-- Mobile Menu Button -->
+                    <button id="mobileMenuBtn" class="md:hidden p-2.5 rounded-xl text-slate-500 hover:bg-slate-100 hover:text-slate-800 transition dark:text-slate-400 dark:hover:bg-slate-800" aria-label="Abrir menú">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Container -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white dark:bg-slate-900 border-t border-slate-100 dark:border-slate-800 px-4 pt-2 pb-4 space-y-1">
+            <a href="#perfil" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-600 hover:bg-slate-50 hover:text-brand-600 dark:text-slate-300 dark:hover:bg-slate-800">Perfil</a>
+            <a href="#experiencia" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-600 hover:bg-slate-50 hover:text-brand-600 dark:text-slate-300 dark:hover:bg-slate-800">Experiencia</a>
+            <a href="#competencias" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-600 hover:bg-slate-50 hover:text-brand-600 dark:text-slate-300 dark:hover:bg-slate-800">Habilidades</a>
+            <a href="#educacion" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-600 hover:bg-slate-50 hover:text-brand-600 dark:text-slate-300 dark:hover:bg-slate-800">Educación</a>
+            <a href="#contacto" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-600 hover:bg-slate-50 hover:text-brand-600 dark:text-slate-300 dark:hover:bg-slate-800">Contacto</a>
+        </div>
+    </header>
+
+    <!-- Hero / Profile Section -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 print-container">
+        
+        <!-- Improved Recruiter Notification Alert: Solido, limpio y fondo azul rey muy claro para máxima legibilidad -->
+        <div class="no-print mb-8 bg-blue-50/95 dark:bg-slate-800 border-2 border-brand-200 dark:border-slate-700 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center sm:items-start gap-4 shadow-sm">
+            <div class="p-3 bg-brand-600 text-white rounded-xl flex-shrink-0">
+                <i class="fas fa-bullhorn text-lg"></i>
+            </div>
+            <div class="text-center sm:text-left">
+                <h4 class="font-bold text-brand-900 dark:text-white text-base">¿Buscando talento en el área administrativa y de Talento Humano?</h4>
+                <p class="text-sm text-slate-700 dark:text-slate-300 mt-1 leading-relaxed">
+                    Actualmente me desempeño en el área de <strong>Talento Humano en la Clínica La Ermita</strong> y estoy cursando segundo semestre de Asistente Administrativo en la <strong>Corporación Bolivariana del Norte (CBN)</strong>. ¡Descubre cómo mis habilidades técnicas y de gestión pueden aportar a tu equipo!
+                </p>
+            </div>
+        </div>
+
+        <!-- Main Grid for Profile Hero Card & Contact quick links -->
+        <section id="perfil" class="mb-12 scroll-mt-20">
+            <div class="bg-white dark:bg-slate-800 rounded-3xl p-6 sm:p-10 shadow-md border border-slate-200 dark:border-slate-800 print-card">
+                <div class="flex flex-col lg:flex-row gap-8 items-center lg:items-start">
+                    
+                    <!-- Clean Initials Badge (AO) - Completely error-free & elegant brand identity -->
+                    <div class="relative flex-shrink-0">
+                        <div class="relative w-28 h-28 sm:w-32 sm:h-32 rounded-2xl overflow-hidden border-2 border-slate-300 dark:border-slate-600 flex flex-col items-center justify-center shadow-md bg-gradient-to-br from-brand-100 to-brand-200 dark:from-slate-800 dark:to-slate-700">
+                            <!-- Beautiful Minimalistic Initials Text -->
+                            <span class="text-4xl font-extrabold tracking-wider text-brand-700 dark:text-brand-300">AO</span>
+                            <!-- Elegant decorative label -->
+                            <span class="absolute bottom-0 left-0 right-0 bg-brand-600 text-white text-[9px] uppercase tracking-wider py-0.5 text-center font-bold">Administrativa</span>
+                        </div>
+                    </div>
+
+                    <!-- Personal Presentation and Info -->
+                    <div class="flex-1 text-center lg:text-left">
+                        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 mb-3">
+                            <span class="px-3 py-1 bg-brand-50 text-brand-700 text-xs font-semibold rounded-full border border-brand-200 dark:bg-brand-500/10 dark:text-brand-300 dark:border-brand-500/20">CBN - Segundo Semestre</span>
+                            <span class="px-3 py-1 bg-emeraldCustom-50 text-emeraldCustom-700 text-xs font-semibold rounded-full border border-emeraldCustom-200 dark:bg-emeraldCustom-500/10 dark:text-emeraldCustom-300 dark:border-emeraldCustom-500/20">SENA Graduada</span>
+                            <span class="px-3 py-1 bg-lilacCustom-100 text-lilacCustom-600 text-xs font-semibold rounded-full border border-lilacCustom-500/20 dark:bg-slate-700 dark:text-lilacCustom-500">Inglés A2</span>
+                        </div>
+                        
+                        <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-800 dark:text-white tracking-tight">
+                            Angelica Extefani Ortiz Cantillo
+                        </h1>
+                        
+                        <p class="text-lg font-medium text-brand-600 dark:text-brand-400 mt-2">
+                            Asistente Administrativo en Formación &amp; Técnica en Sistemas
+                        </p>
+                        
+                        <p class="text-slate-600 dark:text-slate-300 mt-4 leading-relaxed max-w-2xl text-justify sm:text-left">
+                            Estudiante de la <strong>Corporación Bolivariana del Norte (CBN)</strong> con sólidos conocimientos en gestión de talento humano, atención al público y soporte técnico de cómputo. Capaz de optimizar procesos administrativos mediante el manejo eficaz de bases de datos, plataformas digitales como KACTUS, y relaciones cordiales con clientes y acudientes. Destaco por mi organización, proactividad y disposición inmediata para aprender y adaptarme a los requerimientos del entorno laboral.
+                        </p>
+
+                        <!-- Quick Grid Info Cards -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-6 text-sm text-slate-600 dark:text-slate-300 text-left">
+                            <div class="flex items-center gap-3 p-3 bg-slate-50 dark:bg-slate-700/40 rounded-xl border border-slate-100 dark:border-slate-800">
+                                <i class="fas fa-map-marker-alt text-emeraldCustom-500 text-lg w-5"></i>
+                                <span>Santa Marta, Magdalena (Colombia)</span>
+                            </div>
+                            <div class="flex items-center gap-3 p-3 bg-slate-50 dark:bg-slate-700/40 rounded-xl border border-slate-100 dark:border-slate-800 relative group">
+                                <i class="fas fa-envelope text-brand-500 text-lg w-5"></i>
+                                <span class="truncate">angelicaortizcantillo2007@gmail.com</span>
+                                <button onclick="copyToClipboard('angelicaortizcantillo2007@gmail.com', this)" class="no-print ml-auto text-slate-400 hover:text-brand-600 dark:hover:text-brand-400 p-1" title="Copiar correo">
+                                    <i class="far fa-copy"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- CTA Social Buttons -->
+                        <div class="no-print mt-8 flex flex-wrap gap-3 justify-center lg:justify-start">
+                            <a href="mailto:angelicaortizcantillo2007@gmail.com" class="flex items-center gap-2 px-5 py-3 bg-slate-800 text-white font-medium rounded-xl hover:bg-slate-900 shadow-md transition-all active:scale-95 dark:bg-slate-700 dark:hover:bg-slate-600">
+                                <i class="fas fa-paper-plane"></i>
+                                <span>Enviar Email</span>
+                            </a>
+                            <a href="#contacto" class="flex items-center gap-2 px-5 py-3 border border-slate-200 dark:border-slate-700 bg-white hover:bg-slate-50 text-slate-700 font-medium rounded-xl transition-all active:scale-95 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700">
+                                <i class="fas fa-user-check"></i>
+                                <span>Agendar Entrevista</span>
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Improved Interactive Recruiter Assistant Tool - Flat Light Gray Design, No Blurs -->
+        <section class="no-print mb-12">
+            <div class="bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-3xl p-6 sm:p-8 shadow-sm">
+                
+                <div class="flex items-center gap-2.5 mb-3 text-brand-600 dark:text-brand-400">
+                    <i class="fas fa-sliders text-base"></i>
+                    <span class="text-xs uppercase font-bold tracking-widest">Asistente de Reclutamiento</span>
+                </div>
+                
+                <h3 class="text-xl font-bold tracking-tight text-slate-800 dark:text-white">Filtra mi perfil según tu vacante</h3>
+                <p class="text-slate-600 dark:text-slate-300 text-sm mt-1 max-w-2xl">Selecciona un rol corporativo para resaltar de forma inmediata e interactiva la experiencia laboral que mejor se adapta a tu búsqueda.</p>
+                
+                <!-- Roles list selectors -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-6">
+                    <button onclick="filterResumeMode('all')" id="role-all" class="role-selector-btn px-4 py-3 text-xs sm:text-sm font-semibold rounded-xl border border-brand-600 bg-brand-600 text-white shadow-md transition duration-200 dark:bg-brand-600 dark:border-brand-600">
+                        <i class="fas fa-globe mr-1.5"></i>Perfil Completo
+                    </button>
+                    <button onclick="filterResumeMode('auxiliar')" id="role-auxiliar" class="role-selector-btn px-4 py-3 text-xs sm:text-sm font-semibold rounded-xl border border-slate-200 bg-white text-slate-700 transition duration-200 hover:bg-slate-50 dark:bg-slate-900 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800">
+                        <i class="fas fa-user-tie mr-1.5 text-brand-600"></i>Auxiliar de Talento Humano
+                    </button>
+                    <button onclick="filterResumeMode('asistente')" id="role-asistente" class="role-selector-btn px-4 py-3 text-xs sm:text-sm font-semibold rounded-xl border border-slate-200 bg-white text-slate-700 transition duration-200 hover:bg-slate-50 dark:bg-slate-900 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800">
+                        <i class="fas fa-folder-open mr-1.5 text-amber-500"></i>Asistente Administrativo
+                    </button>
+                    <button onclick="filterResumeMode('atencion')" id="role-atencion" class="role-selector-btn px-4 py-3 text-xs sm:text-sm font-semibold rounded-xl border border-slate-200 bg-white text-slate-700 transition duration-200 hover:bg-slate-50 dark:bg-slate-900 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800">
+                        <i class="fas fa-headset mr-1.5 text-emeraldCustom-600"></i>Atención al Cliente
+                    </button>
+                </div>
+
+                <!-- Highlight Dynamic Box feedback -->
+                <div id="filter-feedback" class="mt-6 p-4 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm text-slate-600 dark:bg-slate-900 dark:border-slate-700 dark:text-slate-300 flex items-start gap-3 transition-opacity duration-300">
+                    <i class="fas fa-info-circle text-brand-600 dark:text-brand-400 text-base mt-0.5 flex-shrink-0"></i>
+                    <span>Estás visualizando el <strong>perfil completo</strong>. Las secciones debajo muestran toda la experiencia acumulada en talento humano, soporte técnico y actividades comunitarias.</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience & Voluntariado -->
+        <section id="experiencia" class="mb-12 scroll-mt-20">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-10 h-10 rounded-xl bg-brand-500/10 flex items-center justify-center text-brand-600 dark:text-brand-400">
+                    <i class="fas fa-briefcase text-lg"></i>
+                </div>
+                <h2 class="text-2xl font-bold tracking-tight text-slate-800 dark:text-white">Experiencia Laboral &amp; Práctica</h2>
+            </div>
+
+            <!-- Timeline Stack -->
+            <div class="space-y-6">
+
+                <!-- Current Experience card: Clinica La Ermita -->
+                <div data-roles="all auxiliar asistente" class="experience-card bg-white dark:bg-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-100 dark:border-slate-800 hover:shadow-md transition duration-300 print-card">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-4 pb-4 border-b border-slate-100 dark:border-slate-700/50">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-brand-100 text-brand-600 dark:bg-slate-700 dark:text-brand-400 flex items-center justify-center text-xl font-bold">
+                                H
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-800 dark:text-white">Auxiliar del Área de Talento Humano</h3>
+                                <p class="text-sm font-medium text-slate-500 dark:text-slate-400">Clínica La Ermita</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-col items-start md:items-end">
+                            <span class="px-3 py-1 bg-emeraldCustom-50 text-emeraldCustom-700 text-xs font-semibold rounded-full border border-emeraldCustom-200/50 dark:bg-emeraldCustom-500/10 dark:text-emeraldCustom-300 dark:border-emeraldCustom-500/20">Cargo Actual</span>
+                            <span class="text-xs text-slate-500 dark:text-slate-400 mt-1"><i class="far fa-calendar-alt mr-1"></i>Actualmente activo</span>
+                        </div>
+                    </div>
+
+                    <p class="text-sm text-slate-600 dark:text-slate-300 mb-4 text-justify">
+                        Ejecución de actividades operativas críticas de Talento Humano dentro de la institución médica, sirviendo como canal de comunicación ágil entre el personal médico, administrativo y los procesos de administración de personal.
+                    </p>
+
+                    <div class="space-y-2.5">
+                        <div class="flex items-start gap-3">
+                            <div class="mt-1.5 w-1.5 h-1.5 rounded-full bg-brand-600 flex-shrink-0"></div>
+                            <span class="text-sm text-slate-600 dark:text-slate-300"><strong>Afiliaciones al Sistema de Seguridad Social:</strong> Gestión documental e ingresos en EPS, ARL, Fondos de Pensiones y Cajas de Compensación Familiar.</span>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="mt-1.5 w-1.5 h-1.5 rounded-full bg-brand-600 flex-shrink-0"></div>
+                            <span class="text-sm text-slate-600 dark:text-slate-300"><strong>Manejo de Plataformas de Nómina y Personal:</strong> Introducción y control de registros mediante el software empresarial <strong>KACTUS</strong>.</span>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="mt-1.5 w-1.5 h-1.5 rounded-full bg-brand-600 flex-shrink-0"></div>
+                            <span class="text-sm text-slate-600 dark:text-slate-300"><strong>Selección y Reclutamiento:</strong> Apoyo activo en entrevistas iniciales, preselección de hojas de vida y logística para vacantes operativas básicas.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Volunteer Experience card: Feb 2025 - Mar 2026 -->
+                <div data-roles="all asistente atencion" class="experience-card bg-white dark:bg-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-100 dark:border-slate-800 hover:shadow-md transition duration-300 print-card">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-4 pb-4 border-b border-slate-100 dark:border-slate-700/50">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 dark:bg-slate-700 dark:text-indigo-400 flex items-center justify-center text-xl font-bold">
+                                V
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-800 dark:text-white">Coordinadora y Educadora Comunitaria (Voluntariado)</h3>
+                                <p class="text-sm font-medium text-slate-500 dark:text-slate-400">Trabajo de Impacto Comunitario y Social</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-col items-start md:items-end">
+                            <span class="px-3 py-1 bg-brand-50 text-brand-700 text-xs font-semibold rounded-full border border-brand-200/50 dark:bg-brand-500/10 dark:text-brand-300">Febrero 2025 – Marzo 2026</span>
+                            <span class="text-xs text-slate-500 dark:text-slate-400 mt-1"><i class="far fa-clock mr-1"></i>1 Año y 1 Mes</span>
+                        </div>
+                    </div>
+
+                    <p class="text-sm text-slate-600 dark:text-slate-300 mb-4 text-justify">
+                        Experiencia con fuerte orientación social y educativa dirigida al empoderamiento comunitario. Este rol fortaleció mis competencias de oratoria, coordinación logística de agendas, administración de bases de datos y trato directo con adultos de la comunidad.
+                    </p>
+
+                    <div class="space-y-2.5">
+                        <div class="flex items-start gap-3">
+                            <div class="mt-1.5 w-1.5 h-1.5 rounded-full bg-brand-600 flex-shrink-0"></div>
+                            <span class="text-sm text-slate-600 dark:text-slate-300"><strong>Gestión de Agendas y Horarios:</strong> Organización de cronogramas para los talleres formativos comunitarios, logrando un orden estricto de actividades y compromisos semanales.</span>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="mt-1.5 w-1.5 h-1.5 rounded-full bg-brand-600 flex-shrink-0"></div>
+                            <span class="text-sm text-slate-600 dark:text-slate-300"><strong>Atención y Relacionamiento:</strong> Realización de llamadas organizacionales y citaciones, controlando las bases de datos de asistencia e interactuando directamente con padres/acudientes.</span>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="mt-1.5 w-1.5 h-1.5 rounded-full bg-brand-600 flex-shrink-0"></div>
+                            <span class="text-sm text-slate-600 dark:text-slate-300"><strong>Herramientas Digitales:</strong> Preparación de material interactivo de capacitación empleando programas modernos de presentación digital (Canva, PowerPoint).</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Customer Service Background card -->
+                <div data-roles="all atencion" class="experience-card bg-white dark:bg-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-100 dark:border-slate-800 hover:shadow-md transition duration-300 print-card">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-4 pb-4 border-b border-slate-100 dark:border-slate-700/50">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-emeraldCustom-50 text-emeraldCustom-700 dark:bg-slate-700 dark:text-emeraldCustom-400 flex items-center justify-center text-xl font-bold">
+                                AC
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-800 dark:text-white">Asistente en Atención al Público</h3>
+                                <p class="text-sm font-medium text-slate-500 dark:text-slate-400">Servicios Diversos de Recepción y Atención Directa</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-col items-start md:items-end">
+                            <span class="px-3 py-1 bg-lilacCustom-100 text-lilacCustom-600 text-xs font-semibold rounded-full dark:bg-slate-700 dark:text-lilacCustom-500">Habilidad Clave</span>
+                            <span class="text-xs text-slate-500 dark:text-slate-400 mt-1"><i class="fas fa-check-circle mr-1 text-emerald-500"></i>Habilidad Demostrada</span>
+                        </div>
+                    </div>
+
+                    <p class="text-sm text-slate-600 dark:text-slate-300 mb-4 text-justify">
+                        Experiencia en ventanilla y recepción donde el trato cordial y la asertividad fueron vitales. Capacidad contrastada de filtrar las necesidades del usuario final, canalizando sus requerimientos hacia el área corporativa correspondiente de forma ágil.
+                    </p>
+
+                    <div class="space-y-2.5">
+                        <div class="flex items-start gap-3">
+                            <div class="mt-1.5 w-1.5 h-1.5 rounded-full bg-brand-600 flex-shrink-0"></div>
+                            <span class="text-sm text-slate-600 dark:text-slate-300"><strong>Comunicación Directa:</strong> Escucha activa y asertiva para la resolución ágil de inquietudes y redireccionamiento de usuarios molestos.</span>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="mt-1.5 w-1.5 h-1.5 rounded-full bg-brand-600 flex-shrink-0"></div>
+                            <span class="text-sm text-slate-600 dark:text-slate-300"><strong>Soporte Administrativo:</strong> Redacción de documentos rápidos e indexación física/digital de peticiones correspondientes a los usuarios.</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Competencias Administrativas -->
+        <section id="competencias" class="mb-12 scroll-mt-20">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-10 h-10 rounded-xl bg-brand-500/10 flex items-center justify-center text-brand-600 dark:text-brand-400">
+                    <i class="fas fa-tasks text-lg"></i>
+                </div>
+                <h2 class="text-2xl font-bold tracking-tight text-slate-800 dark:text-white">Competencias Administrativas &amp; Técnicas</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Left Column: Soft / Corporate Admin Skills -->
+                <div class="bg-white dark:bg-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 dark:border-slate-800 print-card">
+                    <h3 class="text-lg font-bold text-slate-800 dark:text-white mb-5 flex items-center gap-2">
+                        <i class="fas fa-user-gear text-brand-600 dark:text-brand-400"></i>Gestión Organizativa
+                    </h3>
+                    
+                    <div class="space-y-4">
+                        <!-- Skill Item -->
+                        <div>
+                            <div class="flex justify-between text-sm font-semibold mb-1">
+                                <span class="text-slate-700 dark:text-slate-200">Reclutamiento y Selección</span>
+                                <span class="text-brand-600 dark:text-brand-400">85%</span>
+                            </div>
+                            <div class="w-full bg-slate-100 dark:bg-slate-700 rounded-full h-2.5">
+                                <div class="bg-brand-600 h-2.5 rounded-full progress-bar-fill" style="width: 85%"></div>
+                            </div>
+                            <p class="text-[11px] text-slate-400 mt-1">Conducción de filtros y manejo de entrevistas corporativas iniciales.</p>
+                        </div>
+
+                        <!-- Skill Item -->
+                        <div>
+                            <div class="flex justify-between text-sm font-semibold mb-1">
+                                <span class="text-slate-700 dark:text-slate-200">Atención y Comunicación</span>
+                                <span class="text-brand-600 dark:text-brand-400">95%</span>
+                            </div>
+                            <div class="w-full bg-slate-100 dark:bg-slate-700 rounded-full h-2.5">
+                                <div class="bg-brand-600 h-2.5 rounded-full progress-bar-fill" style="width: 95%"></div>
+                            </div>
+                            <p class="text-[11px] text-slate-400 mt-1">Habilidades interpersonales con acudientes, personal de salud y público en general.</p>
+                        </div>
+
+                        <!-- Skill Item -->
+                        <div>
+                            <div class="flex justify-between text-sm font-semibold mb-1">
+                                <span class="text-slate-700 dark:text-slate-200">Gestión de Agendas y Horarios</span>
+                                <span class="text-brand-600 dark:text-brand-400">90%</span>
+                            </div>
+                            <div class="w-full bg-slate-100 dark:bg-slate-700 rounded-full h-2.5">
+                                <div class="bg-brand-600 h-2.5 rounded-full progress-bar-fill" style="width: 90%"></div>
+                            </div>
+                            <p class="text-[11px] text-slate-400 mt-1">Organización y estructuración de cronogramas para flujos de trabajo eficientes.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Digital / Tech Skills (Highlighting SENA computer technical degree) -->
+                <div class="bg-white dark:bg-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 dark:border-slate-800 print-card">
+                    <h3 class="text-lg font-bold text-slate-800 dark:text-white mb-5 flex items-center gap-2">
+                        <i class="fas fa-laptop-code text-brand-600 dark:text-brand-400"></i>Competencias Tecnológicas
+                    </h3>
+
+                    <div class="space-y-4">
+                        <!-- Skill Item -->
+                        <div>
+                            <div class="flex justify-between text-sm font-semibold mb-1">
+                                <span class="text-slate-700 dark:text-slate-200">Manejo de Bases de Datos e Información</span>
+                                <span class="text-emeraldCustom-500">90%</span>
+                            </div>
+                            <div class="w-full bg-slate-100 dark:bg-slate-700 rounded-full h-2.5">
+                                <div class="bg-emeraldCustom-500 h-2.5 rounded-full progress-bar-fill" style="width: 90%"></div>
+                            </div>
+                            <p class="text-[11px] text-slate-400 mt-1">Clasificación, procesamiento y captura de información masiva.</p>
+                        </div>
+
+                        <!-- Skill Item -->
+                        <div>
+                            <div class="flex justify-between text-sm font-semibold mb-1">
+                                <span class="text-slate-700 dark:text-slate-200">Plataformas Corporativas (KACTUS / Office)</span>
+                                <span class="text-emeraldCustom-500">80%</span>
+                            </div>
+                            <div class="w-full bg-slate-100 dark:bg-slate-700 rounded-full h-2.5">
+                                <div class="bg-emeraldCustom-500 h-2.5 rounded-full progress-bar-fill" style="width: 80%"></div>
+                            </div>
+                            <p class="text-[11px] text-slate-400 mt-1">Manejo fluido del software de nómina, Excel, Word y presentaciones.</p>
+                        </div>
+
+                        <!-- Skill Item -->
+                        <div>
+                            <div class="flex justify-between text-sm font-semibold mb-1">
+                                <span class="text-slate-700 dark:text-slate-200">Mantenimiento de Cómputo (SENA)</span>
+                                <span class="text-emeraldCustom-500">85%</span>
+                            </div>
+                            <div class="w-full bg-slate-100 dark:bg-slate-700 rounded-full h-2.5">
+                                <div class="bg-emeraldCustom-500 h-2.5 rounded-full progress-bar-fill" style="width: 85%"></div>
+                            </div>
+                            <p class="text-[11px] text-slate-400 mt-1">Capacidad técnica de diagnosticar hardware y software de oficina.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Soft skills pill badges -->
+            <div class="mt-6 flex flex-wrap gap-2 justify-center bg-slate-100/50 dark:bg-slate-800/40 p-4 rounded-2xl border border-slate-200/50 dark:border-slate-800">
+                <span class="text-xs font-semibold px-3 py-1.5 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-lg shadow-sm">Trabajo en Equipo</span>
+                <span class="text-xs font-semibold px-3 py-1.5 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-lg shadow-sm">Atención al Detalle</span>
+                <span class="text-xs font-semibold px-3 py-1.5 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-lg shadow-sm">Adaptabilidad al Cambio</span>
+                <span class="text-xs font-semibold px-3 py-1.5 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-lg shadow-sm">Proactividad</span>
+                <span class="text-xs font-semibold px-3 py-1.5 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-lg shadow-sm">Ética Profesional</span>
+            </div>
+        </section>
+
+        <!-- Educación Académica & Idiomas -->
+        <section id="educacion" class="mb-12 scroll-mt-20">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                
+                <!-- Left side (Education - 2 Columns wide) -->
+                <div class="lg:col-span-2 space-y-6">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-brand-500/10 flex items-center justify-center text-brand-600 dark:text-brand-400">
+                            <i class="fas fa-graduation-cap text-lg"></i>
+                        </div>
+                        <h2 class="text-2xl font-bold tracking-tight text-slate-800 dark:text-white">Formación Académica</h2>
+                    </div>
+
+                    <div class="space-y-4">
+                        <!-- Education Card 1 -->
+                        <div class="bg-white dark:bg-slate-800 rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200 dark:border-slate-800 hover:border-brand-300 transition duration-200 print-card">
+                            <div class="flex items-start justify-between">
+                                <div>
+                                    <span class="text-xs font-bold text-brand-600 dark:text-brand-400 uppercase tracking-wide">En Curso – Segundo Semestre</span>
+                                    <h3 class="text-lg font-bold text-slate-800 dark:text-white mt-1">Asistente Administrativo</h3>
+                                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-0.5">Corporación Bolivariana del Norte (CBN)</p>
+                                </div>
+                                <div class="p-2.5 bg-brand-50 text-brand-600 dark:bg-slate-700 dark:text-brand-400 rounded-xl">
+                                    <i class="fas fa-folder-closed"></i>
+                                </div>
+                            </div>
+                            <div class="mt-4 flex items-center gap-2">
+                                <span class="text-xs px-2.5 py-1 bg-slate-100 dark:bg-slate-700 rounded-md font-medium text-slate-600 dark:text-slate-300">Enfoque: Gestión Documental &amp; Nómina</span>
+                            </div>
+                        </div>
+
+                        <!-- Education Card 2 -->
+                        <div class="bg-white dark:bg-slate-800 rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200 dark:border-slate-800 hover:border-brand-300 transition duration-200 print-card">
+                            <div class="flex items-start justify-between">
+                                <div>
+                                    <span class="text-xs font-bold text-emeraldCustom-600 dark:text-emeraldCustom-500 uppercase tracking-wide">Graduada en 2024</span>
+                                    <h3 class="text-lg font-bold text-slate-800 dark:text-white mt-1">Técnico en Mantenimiento de Equipos de Cómputo</h3>
+                                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-0.5">Servicio Nacional de Aprendizaje (SENA)</p>
+                                </div>
+                                <div class="p-2.5 bg-emeraldCustom-50 text-emeraldCustom-600 dark:bg-slate-700 dark:text-emeraldCustom-400 rounded-xl">
+                                    <i class="fas fa-screwdriver-wrench"></i>
+                                </div>
+                            </div>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 mt-3 text-justify">
+                                Título técnico oficial que respalda la destreza tecnológica para la resolución de problemas informáticos básicos en entornos de red y estaciones de trabajo de oficina.
+                            </p>
+                        </div>
+
+                        <!-- Education Card 3 -->
+                        <div class="bg-white dark:bg-slate-800 rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200 dark:border-slate-800 hover:border-brand-300 transition duration-200 print-card">
+                            <div class="flex items-start justify-between">
+                                <div>
+                                    <span class="text-xs font-bold text-slate-400 uppercase tracking-wide">Graduada en 2024</span>
+                                    <h3 class="text-lg font-bold text-slate-800 dark:text-white mt-1">Bachillerato Técnico</h3>
+                                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-0.5">IED Rodrigo de Bastidas (Santa Marta)</p>
+                                </div>
+                                <div class="p-2.5 bg-slate-50 text-slate-400 dark:bg-slate-700 dark:text-slate-300 rounded-xl">
+                                    <i class="fas fa-school"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right side (Languages - 1 Column wide) -->
+                <div class="space-y-6">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-brand-500/10 flex items-center justify-center text-brand-600 dark:text-brand-400">
+                            <i class="fas fa-language text-lg"></i>
+                        </div>
+                        <h2 class="text-2xl font-bold tracking-tight text-slate-800 dark:text-white">Idiomas</h2>
+                    </div>
+
+                    <div class="bg-white dark:bg-slate-800 rounded-3xl p-6 shadow-sm border border-slate-200 dark:border-slate-800 h-[calc(100%-3.5rem)] flex flex-col justify-between print-card">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="text-lg font-bold text-slate-800 dark:text-white">Inglés</h3>
+                                <span class="px-3 py-1 bg-brand-50 text-brand-700 text-xs font-bold rounded-full dark:bg-brand-500/10 dark:text-brand-300">Nivel A2</span>
+                            </div>
+                            
+                            <!-- Custom language meter -->
+                            <div class="space-y-3 mb-6">
+                                <div class="flex justify-between text-xs text-slate-600 dark:text-slate-400">
+                                    <span>Comprensión Lectora</span>
+                                    <span>Básico-Intermedio</span>
+                                </div>
+                                <div class="w-full bg-slate-100 dark:bg-slate-700 rounded-full h-2">
+                                    <div class="bg-brand-600 h-2 rounded-full progress-bar-fill" style="width: 50%"></div>
+                                </div>
+
+                                <div class="flex justify-between text-xs text-slate-600 dark:text-slate-400">
+                                    <span>Expresión Oral</span>
+                                    <span>Básico</span>
+                                </div>
+                                <div class="w-full bg-slate-100 dark:bg-slate-700 rounded-full h-2">
+                                    <div class="bg-brand-600 h-2 rounded-full progress-bar-fill" style="width: 35%"></div>
+                                </div>
+                            </div>
+
+                            <p class="text-xs text-slate-600 dark:text-slate-300 text-justify leading-relaxed">
+                                <i class="fas fa-quote-left text-brand-300 dark:text-slate-600 mr-1"></i>
+                                Actualmente cuento con un nivel A2 consolidado, lo que me permite comprender textos organizativos sencillos y correos de oficina. Me encuentro en <strong>capacitación y autoaprendizaje continuo</strong> para alcanzar la fluidez técnica que requiere el área de relaciones corporativas e internacionales.
+                            </p>
+                        </div>
+
+                        <!-- Quality Stamp decoration inside print -->
+                        <div class="mt-6 pt-6 border-t border-slate-200 dark:border-slate-700 flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-full bg-emeraldCustom-50 text-emeraldCustom-600 dark:bg-slate-700 dark:text-emeraldCustom-400 flex items-center justify-center">
+                                <i class="fas fa-graduation-cap text-xs"></i>
+                            </div>
+                            <span class="text-xs text-slate-500 dark:text-slate-400">Disposición de capacitación bilingüe</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contacto" class="mb-12 scroll-mt-20">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-10 h-10 rounded-xl bg-brand-500/10 flex items-center justify-center text-brand-600 dark:text-brand-400">
+                    <i class="fas fa-paper-plane text-lg"></i>
+                </div>
+                <h2 class="text-2xl font-bold tracking-tight text-slate-800 dark:text-white">Contacto / Propuestas de Selección</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                
+                <!-- Quick Direct Info details -->
+                <div class="bg-white dark:bg-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 dark:border-slate-800 flex flex-col justify-between print-card">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-800 dark:text-white mb-2">Canales Directos</h3>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 mb-6">Contáctame directamente para vacantes, entrevistas o solicitudes de información.</p>
+
+                        <!-- Channels List -->
+                        <div class="space-y-4">
+                            <!-- Contact Line -->
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-slate-50 dark:bg-slate-700 text-brand-600 dark:text-brand-400 flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-envelope text-base"></i>
+                                </div>
+                                <div class="overflow-hidden">
+                                    <p class="text-xs text-slate-400 uppercase tracking-wider font-semibold">Correo Electrónico</p>
+                                    <a href="mailto:angelicaortizcantillo2007@gmail.com" class="text-sm font-semibold text-slate-700 dark:text-slate-200 hover:text-brand-600 truncate block">angelicaortizcantillo2007@gmail.com</a>
+                                </div>
+                            </div>
+
+                            <!-- Contact Line -->
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-slate-50 dark:bg-slate-700 text-emerald-600 dark:text-emerald-400 flex items-center justify-center flex-shrink-0">
+                                    <i class="fab fa-whatsapp text-lg"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-400 uppercase tracking-wider font-semibold">WhatsApp Profesional</p>
+                                    <a href="https://wa.me/573000000000" target="_blank" class="text-sm font-semibold text-slate-700 dark:text-slate-200 hover:text-emerald-600">Disponibilidad Inmediata</a>
+                                </div>
+                            </div>
+
+                            <!-- Contact Line -->
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-slate-50 dark:bg-slate-700 text-blue-600 dark:text-blue-400 flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-map-marker-alt text-base"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-400 uppercase tracking-wider font-semibold">Ubicación Actual</p>
+                                    <span class="text-sm font-semibold text-slate-700 dark:text-slate-200">Santa Marta, Magdalena (Col)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-700 text-xs text-slate-400">
+                        <i class="fas fa-shield-halved mr-1"></i> Información protegida bajo directrices de privacidad de datos profesionales.
+                    </div>
+                </div>
+
+                <!-- Simulated Contact Form (Only for Web interactive display) -->
+                <div class="lg:col-span-2 bg-white dark:bg-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 dark:border-slate-800 no-print">
+                    <h3 class="text-lg font-bold text-slate-800 dark:text-white mb-2">Enviar un Mensaje Directo</h3>
+                    <p class="text-sm text-slate-500 dark:text-slate-400 mb-6">Si estás interesado en concertar una entrevista de selección, completa este formulario de contacto rápido.</p>
+
+                    <form id="contactForm" onsubmit="handleContactSubmit(event)" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="form-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Nombre Completo o Empresa</label>
+                                <input type="text" id="form-name" required class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 transition-all text-slate-800 dark:text-slate-100">
+                            </div>
+                            <div>
+                                <label for="form-email" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Correo Corporativo</label>
+                                <input type="email" id="form-email" required class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 transition-all text-slate-800 dark:text-slate-100">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="form-subject" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Asunto de la Vacante</label>
+                            <input type="text" id="form-subject" placeholder="Ej. Entrevista para vacante administrativa..." required class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 transition-all text-slate-800 dark:text-slate-100">
+                        </div>
+
+                        <div>
+                            <label for="form-message" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Propuesta o Mensaje</label>
+                            <textarea id="form-message" rows="4" required class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 transition-all text-slate-800 dark:text-slate-100"></textarea>
+                        </div>
+
+                        <!-- Submit and feedback UI -->
+                        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+                            <span id="formFeedback" class="text-xs font-semibold hidden"></span>
+                            <button type="submit" class="w-full sm:w-auto px-6 py-3.5 bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold rounded-xl shadow-lg active:scale-95 transition-all flex items-center justify-center gap-2">
+                                <i class="fas fa-paper-plane"></i>
+                                <span>Enviar Propuesta</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-900 py-8 no-print transition-colors duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-center sm:text-left">
+            <div>
+                <span class="font-extrabold text-brand-600 dark:text-brand-400">Angelica Ortiz Cantillo</span>
+                <p class="text-xs text-slate-400 dark:text-slate-500 mt-1">Estudiante de Asistente Administrativo - Portafolio de Selección Profesional.</p>
+            </div>
+            <div class="text-xs text-slate-400 dark:text-slate-500">
+                &copy; 2026 Todos los derechos reservados. Santa Marta, Colombia.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom Toast Notification Container for interactive actions -->
+    <div id="toast" class="no-print fixed bottom-5 right-5 z-50 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <i class="fas fa-check-circle text-emerald-400"></i>
+        <span id="toastMsg" class="text-xs font-semibold">Copiado con éxito</span>
+    </div>
+
+    <!-- JavaScript Interactions Code -->
+    <script>
+        // DOM Elements
+        const themeToggle = document.getElementById('themeToggle');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const toast = document.getElementById('toast');
+        const toastMsg = document.getElementById('toastMsg');
+
+        // Dark/Light Theme Switching Setup
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+
+        themeToggle.addEventListener('click', () => {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.theme = 'light';
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.theme = 'dark';
+            }
+        });
+
+        // Mobile Menu Toggling
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when links are clicked
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Toast Helper
+        function triggerToast(message) {
+            toastMsg.innerText = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+            
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // Copy Text to Clipboard (Using fallback document.execCommand)
+        function copyToClipboard(text, btnElement) {
+            const tempInput = document.createElement('input');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            
+            // Success Feedback
+            triggerToast("¡Correo electrónico copiado al portapapeles!");
+            
+            // Visual pulse on the button
+            btnElement.classList.add('text-brand-600', 'scale-110');
+            setTimeout(() => {
+                btnElement.classList.remove('text-brand-600', 'scale-110');
+            }, 1000);
+        }
+
+        // Contact Form Submission Action Simulator
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            const feedback = document.getElementById('formFeedback');
+            const form = document.getElementById('contactForm');
+            
+            feedback.classList.remove('hidden', 'text-red-500', 'text-emeraldCustom-500');
+            feedback.classList.add('text-emeraldCustom-500');
+            feedback.innerHTML = `<i class="fas fa-spinner animate-spin mr-1"></i> Procesando envío de propuesta...`;
+
+            setTimeout(() => {
+                feedback.innerHTML = `<i class="fas fa-check-circle mr-1"></i> ¡Propuesta enviada con éxito! Angelica se contactará contigo pronto.`;
+                form.reset();
+                setTimeout(() => {
+                    feedback.classList.add('hidden');
+                }, 5000);
+            }, 1500);
+        }
+
+        // Recruiter Role Resume Filter logic
+        function filterResumeMode(roleKey) {
+            // Update selected buttons styling (Optimized for light gray container)
+            const buttons = document.querySelectorAll('.role-selector-btn');
+            buttons.forEach(btn => {
+                // Determine icons inside to prevent losing text styling
+                btn.className = "role-selector-btn px-4 py-3 text-xs sm:text-sm font-semibold rounded-xl border border-slate-200 bg-white text-slate-700 transition duration-200 hover:bg-slate-50 dark:bg-slate-900 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800";
+            });
+
+            const activeBtn = document.getElementById(`role-${roleKey}`);
+            if (activeBtn) {
+                activeBtn.className = "role-selector-btn px-4 py-3 text-xs sm:text-sm font-semibold rounded-xl border border-brand-600 bg-brand-600 text-white shadow-md transition duration-200 dark:bg-brand-600 dark:border-brand-600";
+            }
+
+            // Update Experience items visibility
+            const cards = document.querySelectorAll('.experience-card');
+            const feedbackBox = document.getElementById('filter-feedback');
+
+            let feedbackText = "";
+            switch (roleKey) {
+                case 'auxiliar':
+                    feedbackText = "Visualizando rol: <strong>Auxiliar de Talento Humano</strong>. Se destaca su experiencia vigente en Clínica La Ermita gestionando afiliaciones a seguridad social, software KACTUS y entrevistas iniciales de reclutamiento.";
+                    break;
+                case 'asistente':
+                    feedbackText = "Visualizando rol: <strong>Asistente Administrativo</strong>. Resalta su formación oficial en curso de segundo semestre, además de sus capacidades técnicas organizativas, manejo de agendas y bases de datos.";
+                    break;
+                case 'atencion':
+                    feedbackText = "Visualizando rol: <strong>Atención al Cliente</strong>. Resalta sus excelentes habilidades interpersonales desarrolladas en la interacción directa con usuarios del área de salud, acudientes en voluntariados y público general.";
+                    break;
+                default:
+                    feedbackText = "Estás visualizando el <strong>perfil completo</strong>. Las secciones de abajo muestran toda la experiencia acumulada en talento humano, soporte técnico y actividades comunitarias.";
+            }
+
+            feedbackBox.innerHTML = `<i class="fas fa-info-circle text-brand-600 dark:text-brand-400 text-base mt-0.5 flex-shrink-0"></i><span>${feedbackText}</span>`;
+
+            cards.forEach(card => {
+                const cardRoles = card.getAttribute('data-roles').split(' ');
+                if (cardRoles.includes(roleKey)) {
+                    card.style.display = "block";
+                    card.classList.add('animate-fade-in');
+                } else {
+                    card.style.display = "none";
+                }
+            });
+        }
+    </script>
+</body>
+</html>
